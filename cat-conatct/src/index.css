@@ -1,0 +1,114 @@
+/*
+ * Global Styles and Fonts
+ */
+body {
+    background-color: #f0f0f0;
+    font-family: 'Inter', sans-serif; /* Using a clean, modern font */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/*
+ * Main Container for all Cards
+ */
+.contacts {
+    display: grid;
+    /* Arranges cards in 2 columns for wider screens */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 20px;
+    padding: 20px;
+    max-width: 800px;
+    width: 90%;
+}
+
+/* * Contact Card Styling 
+ */
+.contact-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligns content (text/icons) to the left */
+    overflow: hidden; /* Ensures the image doesn't overflow the rounded corners */
+}
+
+/* * Image Styling 
+ */
+.contact-card > img {
+    width: calc(100% + 20px); /* Extends image to the edge of the card */
+    height: 150px;
+    object-fit: cover;
+    margin: -10px -10px 10px -10px; /* Pulls image to the edge and adds bottom margin */
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* * Name/Heading Styling 
+ */
+.contact-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #222;
+    margin: 0 0 15px 0;
+    padding-left: 10px;
+}
+
+/*
+ * Info Group (Phone and Email) Styling
+ */
+.info-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    padding-left: 10px;
+}
+
+.info-group img {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    opacity: 0.7; /* Softens the icons a bit */
+}
+
+.info-group p {
+    font-size: 0.9rem;
+    color: #444;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* * Responsive adjustments for smaller screens (Mobile) 
+ */
+@media (max-width: 600px) {
+    .contacts {
+        /* On mobile, stack cards in a single column */
+        grid-template-columns: 1fr; 
+        gap: 15px;
+        width: 100%;
+        padding: 10px;
+    }
+    
+    .contact-card {
+        padding: 5px;
+    }
+
+    .contact-card > img {
+        height: 200px;
+        margin: -5px -5px 10px -5px;
+        width: calc(100% + 10px);
+    }
+
+    .contact-card h3 {
+        padding-left: 5px;
+    }
+    
+    .info-group {
+        padding-left: 5px;
+    }
+}
